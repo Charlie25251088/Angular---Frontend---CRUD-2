@@ -1,0 +1,41 @@
+<h1>Lista de Alumnos</h1>
+
+<button class="btn btn-outline-primary" type="button" routerLink="/nuevoalumno">
+  Nuevo Alumno
+</button>
+
+<div>
+  <table class="table table-responsive table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Direccion</th>
+        <th>Telefono</th>
+        <th>Email</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (alumno of listaalumnos(); track alumno.id; let contador = $index) {
+      <tr>
+        <td>{{ contador + 1 }}</td>
+        <td>{{ alumno.nombres }}</td>
+        <td>{{ alumno.direccion }}</td>
+        <td>{{ alumno.telefono }}</td>
+        <td>{{ alumno.email }}</td>
+        <td>
+          <button class="btn btn-outline-warning" [routerLink]="['/editaralumno', alumno.id]">
+            Editar
+          </button>
+
+
+          <button class="btn btn-outline-danger" (click)="eliminar(alumno.id)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
